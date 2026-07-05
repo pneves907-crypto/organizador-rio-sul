@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d1117;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #e6e6e6;
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ffd400, #ffb800);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(255,180,0,0.4);
+    position: relative;
+    overflow: hidden;
+  }
+  .logo::after {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(90deg, #003c8f 0 4px, transparent 4px 8px);
+  }
+  .logo-mtn {
+    width: 0; height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 10px solid #d92027;
+  }
+  .brand-text { font-weight: 800; font-size: 15px; letter-spacing: 0.5px; }
+  .brand-text span { color: #ffd400; }
+  .icon-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #9aa0a6;
+    background: rgba(255,255,255,0.05);
+  }
+  .eyebrow {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: 2px; color: #ffd400;
+    text-transform: uppercase; font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .eyebrow-bar { width: 22px; height: 3px; background: #003c8f; border-radius: 2px; }
+  h1 {
+    font-size: 38px;
+    line-height: 1.1;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+  h1 .fade { color: #2a3038; }
+  h1 .highlight {
+    background: linear-gradient(90deg, #ffd400, #ffb800);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .subtitle {
+    color: #9aa0a6;
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 24px;
+    max-width: 480px;
+  }
+  .card {
+    background: #f7f3e8;
+    border-radius: 22px;
+    padding: 22px 18px 26px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #ffd400, #003c8f, #ffd400);
+  }
+  .card-label {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+    color: #003c8f;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-label .dot { width: 8px; height: 8px; border-radius: 50%; background: #ffb800; }
+  textarea {
+    width: 100%;
+    min-height: 220px;
+    border-radius: 14px;
+    border: 1.5px solid #e2dcc8;
+    background: #fffdf6;
+    padding: 14px;
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 15px;
+    color: #2b2b2b;
+    resize: vertical;
+    line-height: 1.6;
+  }
+  textarea:focus { outline: none; border-color: #ffb800; }
+  .btn-row { display: flex; gap: 12px; margin-top: 16px; }
+  button {
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 15px;
+    border-radius: 14px;
+    border: none;
+    padding: 15px 18px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  button:active { transform: scale(0.97); }
+  .btn-primary {
+    flex: 1;
+    background: linear-gradient(135deg, #003c8f, #002a66);
+    color: #ffd400;
+    box-shadow: 0 4px 14px rgba(0,60,143,0.4);
+  }
+  .btn-secondary {
+    flex: 1;
+    background: transparent;
+    color: #003c8f;
+    border: 1.5px solid #d8d1ba;
+  }
+  .btn-secondary:hover { background: #fff2c2; }
+  .btn-full {
+    width: 100%;
+    margin-top: 12px;
+    background: #fff2c2;
+    color: #7a5b00;
+    border: 1.5px solid #ffd400;
+  }
+  .btn-full.download {
+    background: #eaf1ff;
+    color: #003c8f;
+    border: 1.5px solid #b9cdf0;
+  }
+  .progress-wrap { margin-top: 26px; }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 13px; color: #9aa0a6; margin-bottom: 8px;
+  }
+  .progress-track {
+    width: 100%; height: 8px; border-radius: 6px;
+    background: #1c2128; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 6px;
+    background: linear-gradient(90deg, #ffd400, #ffb800);
+    transition: width 0.3s ease;
+  }
+  .sections { margin-top: 24px; }
+  .section {
+    background: #161b22;
+    border-radius: 16px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    border: 1px solid #262c36;
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: rgba(255,212,0,0.06);
+    border-bottom: 1px solid #262c36;
+  }
+  .section-title {
+    font-weight: 800;
+    font-size: 15px;
+    color: #ffd400;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-count {
+    font-size: 12px;
+    background: #003c8f;
+    color: #ffd400;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+  }
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #1c2128;
+    font-size: 15px;
+  }
+  .item:last-child { border-bottom: none; }
+  .checkbox {
+    width: 22px; height: 22px;
+    border-radius: 7px;
+    border: 2px solid #3a4150;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .checkbox.checked {
+    background: #ffd400;
+    border-color: #ffd400;
+  }
+  .checkbox.checked::after {
+    content: "✓";
+    color: #003c8f;
+    font-weight: 900;
+    font-size: 14px;
+  }
+  .item-text { flex: 1; transition: all 0.15s ease; min-width: 0; }
+  .item.done .item-text { color: #565d68; text-decoration: line-through; }
+  .cat-select {
+    flex-shrink: 0;
+    background: #0d1117;
+    color: #9aa0a6;
+    border: 1px solid #3a4150;
+    border-radius: 8px;
+    font-size: 12px;
+    font-family: inherit;
+    padding: 6px 6px;
+    max-width: 118px;
+  }
+  .cat-select:focus { outline: none; border-color: #ffd400; color: #e6e6e6; }
+  .footer-note {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 28px;
+    padding: 14px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    font-size: 13px;
+    color: #767c86;
+    line-height: 1.5;
+  }
+  .footer-note .i-circle {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid #565d68;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-style: italic;
+  }
+  .empty-state {
+    text-align: center;
+    color: #565d68;
+    padding: 30px 10px;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="brand">
+      <div class="logo"><div class="logo-mtn"></div></div>
+      <div class="brand-text">RIO SUL <span>SUPERMERCADOS</span></div>
+    </div>
+    <div class="icon-btn">✕</div>
+  </div>
+
+  <div class="eyebrow"><span class="eyebrow-bar"></span>SEPARAÇÃO DE PEDIDOS · RIO SUL</div>
+  <h1><span class="fade">Organizador de</span><br><span class="highlight">Pedidos</span></h1>
+  <p class="subtitle">Cole a lista que o cliente mandou no WhatsApp. O app separa tudo por seção do mercado. Errou a seção de algum item? Use o menu ao lado dele pra mover.</p>
+
+  <div class="card">
+    <div class="card-label"><span class="dot"></span>LISTA DO CLIENTE</div>
+    <textarea id="inputList" placeholder="* Sacolas plásticas
+* Arroz
+* Feijão
+* Leite
+* Pão francês
+* Detergente"></textarea>
+
+    <div class="btn-row">
+      <button class="btn-primary" onclick="organizar()">📋 Organizar pedido</button>
+      <button class="btn-secondary" onclick="limpar()">Limpar</button>
+    </div>
+    <button class="btn-full" onclick="copiarLista()">📄 Copiar lista separada</button>
+    <button class="btn-full download" onclick="baixarLista()">⬇️ Baixar lista (.txt)</button>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span id="progressText">0/0 separados</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="sections" id="sections"></div>
+
+  <div class="footer-note">
+    <div class="i-circle">i</div>
+    <div>Organizador de Pedidos Rio Sul — feito para agilizar a separação no corredor. Os itens são categorizados automaticamente; use o seletor ao lado de cada item para mover manualmente se algo cair na seção errada. <strong>Toda correção fica salva neste navegador</strong> — da próxima vez que aparecer o mesmo produto, ele já cai direto na seção certa. <span style="text-decoration:underline; cursor:pointer;" onclick="resetarAprendizado()">Apagar tudo que foi aprendido</span>.</div>
+  </div>
+
+<script>
+const CATEGORIAS = [
+  { nome: "Hortifruti", emoji: "🥬", palavras: ["banana","maçã","alface","tomate","cebola","batata","limão","laranja","cenoura","abobrinha","fruta","verdura","legume","folha","salada","abacate","uva","melancia","mamão","pepino","pimentão","couve","brócolis"] },
+  { nome: "Açougue", emoji: "🥩", palavras: ["carne","frango","linguiça","bisteca","picanha","alcatra","costela","file","peito","asa","coxa","bacon","salsicha"] },
+  { nome: "Padaria", emoji: "🍞", palavras: ["pão","bolo","rosca","baguete","croissant","biscoito","torrada","bisnaguinha"] },
+  { nome: "Laticínios & Frios", emoji: "🧀", palavras: ["leite","queijo","iogurte","manteiga","margarina","requeijão","presunto","mortadela","creme de leite","nata"] },
+  { nome: "Mercearia", emoji: "🍚", palavras: ["arroz","feijão","macarrão","óleo","azeite","açúcar","sal","farinha","tempero","café","vinagre","extrato"] },
+  { nome: "Biscoitos", emoji: "🍪", palavras: ["biscoito","bolacha","cream cracker","waffer","wafer","recheado","água e sal","maisena","maria"] },
+  { nome: "Matinais, Molhos & Conservas", emoji: "🥣", palavras: ["mel","geleia","granola","cereal","aveia","achocolatado","nescau","toddy","molho de tomate","ketchup","mostarda","maionese","shoyu","molho inglês","molho","azeitona","palmito","milho","ervilha","picles","conserva"] },
+  { nome: "Bebidas", emoji: "🥤", palavras: ["refrigerante","suco","água","cerveja","vinho","energético","achocolatado líquido","refresco"] },
+  { nome: "Limpeza", emoji: "🧽", palavras: ["sabão","detergente","desinfetante","água sanitária","amaciante","esponja","saco de lixo","sacolas plásticas","alvejante","limpador"] },
+  { nome: "Higiene & Perfumaria", emoji: "🧴", palavras: ["shampoo","condicionador","sabonete","papel higiênico","pasta de dente","desodorante","absorvente","fralda","escova"] },
+  { nome: "Descartáveis & Utilidades", emoji: "🍽️", palavras: ["talher","copo descartável","guardanapo","papel toalha","prato descartável","filme plástico","papel alumínio"] },
+  { nome: "Caixa", emoji: "🧾", palavras: ["cigarro","isqueiro","fósforo","pilha","bateria","chiclete","bala","doce","chocolate pequeno","recarga","cartão pré-pago","lâmina de barbear","jornal","revista","chaveiro"] },
+];
+const ORDEM_NOMES = CATEGORIAS.map(c => c.nome).concat(['Outros']);
+
+let itensAtuais = [];   // {id, texto, categoria}
+let itensSeparados = {}; // id -> bool (separado/feito)
+
+const CHAVE_APRENDIZADO = 'rioSulAprendizado';
+let aprendizado = {}; // texto normalizado -> nome da categoria (ensinado manualmente)
+
+function carregarAprendizado() {
+  try {
+    const salvo = localStorage.getItem(CHAVE_APRENDIZADO);
+    aprendizado = salvo ? JSON.parse(salvo) : {};
+  } catch (e) {
+    aprendizado = {};
+  }
+}
+
+function salvarAprendizado() {
+  try {
+    localStorage.setItem(CHAVE_APRENDIZADO, JSON.stringify(aprendizado));
+  } catch (e) {
+    console.error('Não foi possível salvar o aprendizado:', e);
+  }
+}
+
+function ensinar(texto, categoria) {
+  const chave = texto.toLowerCase().trim();
+  aprendizado[chave] = categoria;
+  salvarAprendizado();
+}
+
+function buscarAprendizado(item) {
+  const texto = item.toLowerCase().trim();
+  if (aprendizado[texto]) return aprendizado[texto];
+  // tenta achar uma correspondência parcial já ensinada antes
+  let melhor = null;
+  let melhorTamanho = 0;
+  for (const chave in aprendizado) {
+    if ((texto.includes(chave) || chave.includes(texto)) && chave.length > melhorTamanho) {
+      melhor = aprendizado[chave];
+      melhorTamanho = chave.length;
+    }
+  }
+  return melhor;
+}
+
+function getEmoji(nome) {
+  if (nome === 'Outros') return '🛒';
+  const c = CATEGORIAS.find(c => c.nome === nome);
+  return c ? c.emoji : '🛒';
+}
+
+function categorizar(item) {
+  const aprendido = buscarAprendizado(item);
+  if (aprendido) return aprendido;
+  const texto = item.toLowerCase();
+  for (const cat of CATEGORIAS) {
+    if (cat.palavras.some(p => texto.includes(p))) return cat.nome;
+  }
+  return 'Outros';
+}
+
+function organizar() {
+  const raw = document.getElementById('inputList').value;
+  const linhas = raw.split('\n')
+    .map(l => l.replace(/^[\*\-•]\s*/, '').trim())
+    .filter(l => l.length > 0);
+
+  if (linhas.length === 0) {
+    itensAtuais = [];
+    itensSeparados = {};
+    document.getElementById('sections').innerHTML = '<div class="empty-state">Cole uma lista acima para começar 🛒</div>';
+    atualizarProgresso(0, 0);
+    return;
+  }
+
+  itensAtuais = linhas.map((item, i) => ({
+    id: 'item-' + i,
+    texto: item,
+    categoria: categorizar(item)
+  }));
+  itensSeparados = {};
+  itensAtuais.forEach(it => itensSeparados[it.id] = false);
+
+  renderSections();
+}
+
+function renderSections() {
+  if (itensAtuais.length === 0) {
+    document.getElementById('sections').innerHTML = '<div class="empty-state">Cole uma lista acima para começar 🛒</div>';
+    atualizarProgresso(0, 0);
+    return;
+  }
+
+  const grupos = {};
+  itensAtuais.forEach(it => {
+    if (!grupos[it.categoria]) grupos[it.categoria] = [];
+    grupos[it.categoria].push(it);
+  });
+
+  let html = '';
+  ORDEM_NOMES.forEach(nome => {
+    if (!grupos[nome]) return;
+    const itens = grupos[nome];
+    html += `<div class="section">
+      <div class="section-head">
+        <div class="section-title">${getEmoji(nome)} ${nome}</div>
+        <div class="section-count">${itens.length}</div>
+      </div>`;
+    itens.forEach(it => {
+      const feito = !!itensSeparados[it.id];
+      const opcoes = ORDEM_NOMES.map(n => `<option value="${n}" ${n === it.categoria ? 'selected' : ''}>${getEmoji(n)} ${n}</option>`).join('');
+      html += `<div class="item ${feito ? 'done' : ''}" id="row-${it.id}">
+        <div class="checkbox ${feito ? 'checked' : ''}" onclick="toggleItem('${it.id}')" id="cb-${it.id}"></div>
+        <div class="item-text">${it.texto}</div>
+        <select class="cat-select" onchange="mudarCategoria('${it.id}', this.value)">${opcoes}</select>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+
+  document.getElementById('sections').innerHTML = html;
+  const total = itensAtuais.length;
+  const feitos = Object.values(itensSeparados).filter(Boolean).length;
+  atualizarProgresso(feitos, total);
+}
+
+function mudarCategoria(id, novaCategoria) {
+  const it = itensAtuais.find(i => i.id === id);
+  if (!it) return;
+  it.categoria = novaCategoria;
+  ensinar(it.texto, novaCategoria);
+  renderSections();
+}
+
+function resetarAprendizado() {
+  if (!confirm('Isso vai apagar todas as correções que o app já aprendeu. Quer continuar?')) return;
+  aprendizado = {};
+  salvarAprendizado();
+  alert('Aprendizado apagado. As categorias voltam a ser só as automáticas.');
+}
+
+function toggleItem(id) {
+  itensSeparados[id] = !itensSeparados[id];
+  const cb = document.getElementById('cb-' + id);
+  const row = document.getElementById('row-' + id);
+  cb.classList.toggle('checked', itensSeparados[id]);
+  row.classList.toggle('done', itensSeparados[id]);
+  const total = Object.keys(itensSeparados).length;
+  const feitos = Object.values(itensSeparados).filter(Boolean).length;
+  atualizarProgresso(feitos, total);
+}
+
+function atualizarProgresso(feitos, total) {
+  document.getElementById('progressText').textContent = `${feitos}/${total} separados`;
+  const pct = total > 0 ? Math.round((feitos / total) * 100) : 0;
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function limpar() {
+  document.getElementById('inputList').value = '';
+  itensAtuais = [];
+  itensSeparados = {};
+  document.getElementById('sections').innerHTML = '';
+  atualizarProgresso(0, 0);
+}
+
+function gerarTextoSeparado() {
+  if (itensAtuais.length === 0) return '';
+  const grupos = {};
+  itensAtuais.forEach(it => {
+    if (!grupos[it.categoria]) grupos[it.categoria] = [];
+    grupos[it.categoria].push(it.texto);
+  });
+  let texto = 'RIO SUL SUPERMERCADOS - Pedido separado\n\n';
+  ORDEM_NOMES.forEach(nome => {
+    if (!grupos[nome]) return;
+    texto += `${getEmoji(nome)} ${nome.toUpperCase()}\n`;
+    grupos[nome].forEach(t => texto += `  - ${t}\n`);
+    texto += '\n';
+  });
+  return texto;
+}
+
+function copiarLista() {
+  const texto = gerarTextoSeparado();
+  if (!texto) return;
+  navigator.clipboard.writeText(texto).catch(() => {});
+  const btn = event.target;
+  const original = btn.textContent;
+  btn.textContent = '✓ Copiado!';
+  setTimeout(() => btn.textContent = original, 1500);
+}
+
+function baixarLista() {
+  const texto = gerarTextoSeparado();
+  if (!texto) return;
+  const blob = new Blob([texto], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'pedido-rio-sul.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+carregarAprendizado();
+</script>
+</body>
+</html>
